@@ -11,14 +11,9 @@ import {
   resolveLatestRelease,
 } from '../scripts/release-store.js';
 
-function nextPatch(version, delta) {
-  const parts = version.split('.').map(Number);
-  parts[2] += delta;
-  return parts.join('.');
-}
-
-const OLDER_VERSION = nextPatch(FALLBACK_RELEASE.version, -1);
-const NEWER_VERSION = nextPatch(FALLBACK_RELEASE.version, 1);
+const OLDER_VERSION = '1.7.52';
+const [major, minor, patch] = FALLBACK_RELEASE.version.split('.').map(Number);
+const NEWER_VERSION = `${major}.${minor}.${patch + 1}`;
 
 function response(version = FALLBACK_RELEASE.version, {
   size = FALLBACK_RELEASE.size,
