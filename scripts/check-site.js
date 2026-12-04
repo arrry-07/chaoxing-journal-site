@@ -50,7 +50,7 @@ const checksumCaptions = textOfElements('data-checksum-caption');
 assert.ok(checksumCaptions.length >= 1 && checksumCaptions.every((caption) => caption.includes(FALLBACK_RELEASE.version)), 'The checksum caption must name the fallback version');
 assert.deepEqual(textOfElements('data-release-status'), [`已核验下载版本 · ${FALLBACK_RELEASE.version}`], 'The no-script status must state the validated download version');
 const htmlWithoutInlineSvg = html.replace(/<svg\b[\s\S]*?<\/svg>/gi, '');
-const versionTokens = [...new Set([...htmlWithoutInlineSvg.matchAll(/1\.\d+\.\d+/g)].map((match) => match[0]))];
+const versionTokens = [...new Set([...htmlWithoutInlineSvg.matchAll(/\d+\.\d+\.\d+/g)].map((match) => match[0]))];
 assert.deepEqual(versionTokens, [FALLBACK_RELEASE.version], 'Every version mentioned in the page must be the validated fallback');
 assert.equal((html.match(/role="tab"/g) ?? []).length, 3);
 assert.ok(html.includes('aria-controls="main-nav"'));

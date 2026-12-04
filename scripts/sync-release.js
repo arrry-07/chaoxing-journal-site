@@ -221,10 +221,8 @@ function updateIndexHtml(html, verified) {
     'STEP 01 nested <span data-release-version> structure must remain intact.',
   );
   const htmlWithoutInlineSvg = nextHtml.replace(/<svg\b[\s\S]*?<\/svg>/gi, '');
-  if (verified.version.startsWith('1.')) {
-    const versionTokens = [...new Set([...htmlWithoutInlineSvg.matchAll(/1\.\d+\.\d+/g)].map((match) => match[0]))];
-    assert.deepEqual(versionTokens, [verified.version], 'All visible version tokens in index.html must match the synced release.');
-  }
+  const versionTokens = [...new Set([...htmlWithoutInlineSvg.matchAll(/\d+\.\d+\.\d+/g)].map((match) => match[0]))];
+  assert.deepEqual(versionTokens, [verified.version], 'All visible version tokens in index.html must match the synced release.');
   assert.equal(htmlWithoutInlineSvg.includes(FALLBACK_RELEASE.version), false, 'Old fallback version must not remain in index.html.');
 
   return nextHtml;
