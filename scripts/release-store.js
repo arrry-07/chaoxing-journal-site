@@ -2,14 +2,14 @@ export const APP_REPOSITORY = 'https://github.com/arrry-07/chaoxing-journal';
 export const RELEASE_API = 'https://api.github.com/repos/arrry-07/chaoxing-journal/releases/latest';
 
 export const FALLBACK_RELEASE = Object.freeze({
-  version: '2.4.0',
-  tag: 'v2.4.0',
-  apkName: 'chaoxing-journal-2.4.0.apk',
-  downloadUrl: `${APP_REPOSITORY}/releases/download/v2.4.0/chaoxing-journal-2.4.0.apk`,
-  releaseUrl: `${APP_REPOSITORY}/releases/tag/v2.4.0`,
-  checksumUrl: `${APP_REPOSITORY}/releases/download/v2.4.0/SHA256SUMS.txt`,
-  checksum: '302be76d06e78ff2568f3100052e8d19a5a417b3fa6e0e8b78301349f3f864d0',
-  size: 71461809,
+  version: '2.5.0',
+  tag: 'v2.5.0',
+  apkName: 'chaoxing-journal-2.5.0.apk',
+  downloadUrl: `${APP_REPOSITORY}/releases/download/v2.5.0/chaoxing-journal-2.5.0.apk`,
+  releaseUrl: `${APP_REPOSITORY}/releases/tag/v2.5.0`,
+  checksumUrl: `${APP_REPOSITORY}/releases/download/v2.5.0/SHA256SUMS.txt`,
+  checksum: 'bf881c5fd96dcb78eb70830208c75e934469ac6a4afdb6c9232a02e7ca1e3d68',
+  size: 71464797,
 });
 
 const MIN_APK_BYTES = 1048576;
