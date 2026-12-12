@@ -1,12 +1,5 @@
 [data-enhanced] { display: none !important; }
-.feature-grid:not(.feature-grid-compact) { display: grid !important; }
-.feature-grid-compact { display: none !important; }
-.editorial-copy { display: block !important; }
-.editorial-copy blockquote { display: block !important; }
-.gallery-phone[hidden] { display: block !important; }
-.gallery-phone { margin-bottom: 24px; }
-.gallery-display { flex-direction: column; gap: 24px; padding-bottom: 30px; }
-.gallery-phone img { max-height: none !important; }
-.screenshot-window { max-height: none !important; }
-.screenshot-window::after { display: none; }
-.preview-source { display: inline-flex !important; }
+.gallery-phone[hidden] { display: flex !important; }
+.screen-tabs { display: none; }
+.gallery-display { flex-direction: column; align-items: center; gap: 40px; }
+.preview-source { display: inline-flex !important; min-height: 44px; align-items: center; text-decoration: underline; text-underline-offset: 6px; }

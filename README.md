@@ -2,7 +2,7 @@
 
 [打开官网](https://arrry-07.github.io/chaoxing-journal-site/) · [应用仓库](https://github.com/arrry-07/chaoxing-journal) · [下载 Android 正式版](https://github.com/arrry-07/chaoxing-journal/releases/latest)
 
-课业手记的独立静态官网：暖纸色手账风格、真实应用截图、Android 安装指南、隐私边界和 GitHub Release 下载。
+课业手记的独立静态官网：与应用一致的「纸墨·轻陶」风格、浅深色真实应用截图、Android 安装指南、隐私边界和 GitHub Release 下载。
 
 ## 架构与发布
 
@@ -57,15 +57,15 @@ npm run serve
 
 有可选 Playwright 环境时，可在启动预览后执行 `node scripts/browser-check.mjs`。它默认使用本机 Chrome；默认 URL 为 `http://127.0.0.1:4173/`，可通过 `SITE_QA_URL` 验证 Pages 项目路径；报告及下载包写入忽略的 `output/playwright/`。该脚本不属于网站运行或 Pages 发布依赖。
 
-`scripts/package-site.js` 将明确允许的网页、样式、图片、字体、两个浏览器运行模块与 `release.json`（共 16 项白名单条目）写入忽略的 `public/`，作为 Pages 的唯一打包输入；`scripts/sync-release.js` 等维护脚本不进入 `public/`。完整 `LICENSE` 与 `OFL-WenKai.txt` 保留在源码仓库，静态产物中同时携带字体许可；发布网站通过应用仓库和字体来源链接提供相应许可说明。
+`scripts/package-site.js` 将明确允许的网页、样式、图片、字体、两个浏览器运行模块与 `release.json`（共 14 项白名单条目，截图以 `assets/screens/` 目录整体打包）写入忽略的 `public/`，作为 Pages 的唯一打包输入；`scripts/sync-release.js` 等维护脚本不进入 `public/`。完整 `LICENSE` 与 `OFL-WenKai.txt` 保留在源码仓库，静态产物中同时携带字体许可；发布网站通过应用仓库和字体来源链接提供相应许可说明。
 
 应用指南含历史版本说明，当前网站只使用 API 接受的 `vX.Y.Z` 正式包命名方案；应用约定修改时，下载校验需同步保持与实际发布一致。
 
 ## 素材与许可
 
-- 应用图标`cat_app_icon.png`与首页/统计/我的界面截图来自[应用仓库](https://github.com/arrry-07/chaoxing-journal)。截图使用合成样例数据，不包含真实账号信息。
-- 三张应用截图与原始文件逐字节一致，不修改截图内状态与文字。猫咪图标从应用原图等比缩放为 256px，补上暖纸底色，编码成 `cat-app-icon.webp`；分享用 `app-launcher.png` 同样从该应用图标生成，不使用第三方标识。
-- `assets/font/LXGWWenKaiScreen.woff2` 从应用仓库内置的 LXGW WenKai Screen TTF 裁剪为官网文案所需字形并通过 WOFF2 网页字体交付，保留网页排版所用映射，不添加或重绘字形，不作为桌面字体发布。字体族名使用 `Journal Serif`，不把裁剪文件冒称完整原始字体。原始版权与 SIL OFL 1.1 完整保留在 `assets/font/OFL-WenKai.txt`，其附加许可允许该网页交付转换。原始 TTF 与转换规范见[字体来源仓库](https://github.com/lxgw/LxgwWenKai-Screen)。
+- 应用图标`cat_app_icon.png`与界面截图来自[应用仓库](https://github.com/arrry-07/chaoxing-journal)。截图使用合成样例数据，不包含真实账号信息。
+- `assets/screens/` 下的首页、日历、校园服务、云同步、我的五组浅色/深色截图取自应用仓库 `study_assistant-1.1.0/local_app/test/goldens/pages/` 的界面测试基准图，仅等比缩放到 640×1388 并编码为 WebP，不修改截图内状态与文字。应用界面更新后，可从同一目录重新生成。猫咪图标从应用原图等比缩放为 256px，补上暖纸底色，编码成 `cat-app-icon.webp`；分享用 `app-launcher.png` 同样从该应用图标生成，不使用第三方标识。
+- `assets/font/LXGWWenKaiScreen.woff2` 从应用仓库内置的 LXGW WenKai Screen TTF 裁剪为官网文案所需字形并通过 WOFF2 网页字体交付，保留网页排版所用映射，不添加或重绘字形，不作为桌面字体发布。字体族名使用 `Journal Serif`，不把裁剪文件冒称完整原始字体。原始版权与 SIL OFL 1.1 完整保留在 `assets/font/OFL-WenKai.txt`，其附加许可允许该网页交付转换。页面新增文案后需重新裁剪字形，例如：收集 `index.html`、`404.html`、`scripts/site.js`、`scripts/release-store.js` 中的全部字符写入字符表，再运行 `pyftsubset LXGWWenKaiScreen.ttf --text-file=字符表 --flavor=woff2 --layout-features='*' --output-file=assets/font/LXGWWenKaiScreen.woff2`。原始 TTF 与转换规范见[字体来源仓库](https://github.com/lxgw/LxgwWenKai-Screen)。
 - 网站源码按 `LICENSE` 中的 MIT 许可使用；应用与素材各自的上游许可不因本网站许可改变。
 
 ## 维护范围

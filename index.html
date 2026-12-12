@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <meta name="theme-color" content="#f4f2e9">
-  <meta name="description" content="课业手记：面向 Android 的学习通课业整理工具。把作业、课程任务与考试收进一条时间轴，配合本机提醒、每日计划和个人记录。开源，可直接下载。">
+  <meta name="theme-color" content="#faf7f2">
+  <meta name="description" content="课业手记：面向 Android 的学习通课业整理工具。作业、课程任务与考试排进一条时间轴，配合本机提醒、今日计划、长沙理工校园服务和端到端加密的待办云同步。开源，可直接下载。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="课业手记 · 把散落的课业，整理成清楚的一天">
-  <meta property="og:description" content="作业、考试、本机提醒与个人安排，收进一本暖纸色的课业手记。Android 开源应用。">
+  <meta property="og:description" content="作业、考试、提醒与今日计划，收进一本纸墨色的课业手记。Android 开源应用。">
   <meta property="og:url" content="https://arrry-07.github.io/chaoxing-journal-site/">
   <meta property="og:image" content="https://arrry-07.github.io/chaoxing-journal-site/assets/images/app-launcher.png">
   <title>课业手记 · 把散落的课业，整理成清楚的一天</title>
@@ -37,18 +37,20 @@
     <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
     <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M3 3l7 7m11-7-7 7M3 21l7-7m11 7-7-7"/></symbol>
     <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="1"/><path d="M16 8V3H3v13h5"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
   </svg>
 
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="课业手记首页">
         <img src="assets/images/cat-app-icon.webp" alt="" width="52" height="52">
-        <span class="brand-copy"><strong>课业手记</strong><span>CAMPUS JOURNAL</span></span>
+        <span class="brand-copy"><strong>课业手记</strong><span>学习通课业整理</span></span>
       </a>
       <nav class="main-nav" id="main-nav" aria-label="主导航">
-        <a href="#about">这是怎样的一本手记</a>
+        <a href="#features">它能做什么</a>
         <a href="#preview">界面预览</a>
-        <a href="#guide">开始使用</a>
+        <a href="#guide">下载安装</a>
         <a href="#notes">使用须知</a>
       </nav>
       <div class="header-actions">
@@ -66,104 +68,124 @@
   <main id="main">
     <section class="hero page-width" id="top" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span>一本属于今天的课业手记</p>
-        <h1 id="hero-title">把散落的课业，<br>整理成<span class="underlined">清楚的一天。</span></h1>
-        <p class="hero-lead">作业、课程任务与考试，收进同一条时间轴。<br class="desktop-break">配合本机提醒、每日计划与个人记录，<br class="desktop-break">让接下来要做什么，一目了然。</p>
+        <h1 id="hero-title">把散落的课业，<br>整理成清楚的一天。</h1>
+        <p class="hero-lead">学习通里的作业、课程任务和考试，按截止时间排进一条时间轴。提醒、今日计划和个人待办都在同一本手记里，打开就知道接下来做什么。</p>
         <div class="hero-actions">
           <a class="button button-primary" data-download href="https://github.com/arrry-07/chaoxing-journal/releases/download/v2.8.0/chaoxing-journal-2.8.0.apk">
             <svg class="icon" aria-hidden="true"><use href="#icon-android"/></svg>
             下载 Android 版
-            <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>
           </a>
-          <a class="button button-quiet" href="https://github.com/arrry-07/chaoxing-journal">
-            <svg class="icon brand-icon" aria-hidden="true"><use href="#icon-github"/></svg>查看 GitHub 仓库
-          </a>
+          <a class="button button-quiet" href="#preview">先看看界面</a>
         </div>
         <dl class="release-summary">
-          <div><dt>当前正式版</dt><dd data-release-version>2.8.0</dd></div>
-          <div><dt>系统要求</dt><dd>Android 8.0+</dd></div>
+          <div><dt>正式版</dt><dd data-release-version>2.8.0</dd></div>
           <div><dt>安装包</dt><dd data-release-size>69.6 MB</dd></div>
+          <div><dt>系统要求</dt><dd>Android 8.0+</dd></div>
         </dl>
         <p class="release-status"><span class="status-dot" aria-hidden="true"></span><span data-release-status role="status">已核验下载版本 · 2.8.0</span></p>
-        <p class="platform-note">MIT 开源 · 无需 GitHub 账号</p>
-        <p class="hero-trust">社区维护的第三方工具，与学习通官方无隶属关系；不代为作答或提交。</p>
+        <p class="hero-trust">开源、免费，无需 GitHub 账号。社区维护的第三方工具，与学习通官方无隶属关系，不代为作答或提交。</p>
       </div>
 
-      <div class="hero-art" role="group" aria-label="课业手记首页界面预览，使用合成数据">
-        <div class="hero-edition" aria-hidden="true"><span>THE CAMPUS JOURNAL</span><span>VOL. 01 — EVERYDAY STUDY</span></div>
-        <div class="hero-paper">
-          <div class="paper-heading"><span>课业，落在纸上。</span><span>01 / 04</span></div>
-          <img class="hero-screenshot" src="assets/images/home.png" width="360" height="800" alt="课业时间轴按日期展示练习、课程及待提交状态，合成样例数据" fetchpriority="high">
-          <div class="paper-footnote"><span>不替你完成，而是帮你记得。</span><svg class="icon" aria-hidden="true"><use href="#icon-note"/></svg></div>
+      <div class="hero-art" role="group" aria-label="课业手记首页界面，浅色与深色主题，使用合成数据">
+        <img class="hero-screenshot-back" src="assets/screens/home-dark.webp" width="640" height="1388" alt="" aria-hidden="true">
+        <img class="hero-screenshot" src="assets/screens/home-light.webp" width="640" height="1388" alt="课业手记首页：顶部是今日下节课和近期考试，下面按日期列出待交作业，合成样例数据" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="day-section" id="features" aria-labelledby="features-title">
+      <div class="page-width day-layout">
+        <div class="day-intro">
+          <h2 id="features-title">手记里的一天</h2>
+          <p>课业不是一次看完的。它跟着课表、截止时间和睡前那一点空闲，分散在一整天里。课业手记也按这个节奏工作。</p>
+          <p class="fine-print">时间仅作示意。后台检查与提醒受系统省电和厂商限制影响，重要截止请以学习通原页面为准。</p>
         </div>
-        <aside class="hero-note" aria-label="产品理念">
-          <span class="note-number">NO. 01</span>
-          <strong>先知道，<br>再慢慢来。</strong>
-          <span>把不确定留给核对，<br>把今天要做的留在眼前。</span>
-        </aside>
-        <div class="handwritten-note" aria-hidden="true">a little more organized.</div>
-      </div>
-    </section>
-
-    <section class="principles" aria-label="产品特点">
-      <div class="page-width principles-grid">
-        <div class="principle"><span class="section-index">01 — GATHER</span><h2>不再翻找不同入口</h2><p>作业、课程任务、考试，按真实时间放在一起。</p></div>
-        <div class="principle"><span class="section-index">02 — ORGANIZE</span><h2>不只是一张待办清单</h2><p>计划、备注、完成统计，留下自己的学习轨迹。</p></div>
-        <div class="principle"><span class="section-index">03 — KEEP</span><h2>记录留在你的手机里</h2><p>登录直接连接学习通，不经过项目维护者中转。</p></div>
-      </div>
-    </section>
-
-    <section class="section page-width editorial-section" id="about" aria-labelledby="about-title">
-      <div class="section-heading">
-        <p class="eyebrow">FIELD NOTES / 01</p>
-        <h2 id="about-title">一本手记，<br>安放课业的日常。</h2>
-        <a class="text-link" href="#features">看看里面有什么<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
-      </div>
-      <div class="editorial-copy">
-        <p class="dropcap">课程群里的任务、学习通里的作业、日历上的考试，常常不在同一个地方。真正让人疲惫的，有时不是课业本身，而是反复确认：还有什么没做？什么时候截止？</p>
-        <p>课业手记把散落在不同入口的信息整理成可以阅读、筛选和安排的日常。首页只留下当前未完成的事，过去完成的课业则在本地记录里好好收着。</p>
-        <blockquote>它不催促你，也不替你做决定。<br>只是把重要的事，写得更清楚一些。</blockquote>
-        <p class="fine-print">基于学习通读取的课业记录可能受接口与登录状态影响。它是核对与整理的助手，不替代学习通的原始信息。</p>
-      </div>
-    </section>
-
-    <section class="section page-width" id="features" aria-labelledby="features-title">
-      <div class="section-topline"><div><p class="eyebrow">A QUIET TOOLKIT / 02</p><h2 id="features-title">需要的功能，安静地各就各位。</h2></div><p class="section-aside">少一点来回翻找，<br>多一点心里面有数。</p></div>
-      <div class="feature-grid">
-        <article class="feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-calendar"/></svg><span class="feature-number">01</span><h3>课业时间轴</h3><p>作业、课程任务与考试统一混排，按截止或开考时间阅读。未完成留在首页，逾期事项明确置底。</p></article>
-        <article class="feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-note"/></svg><span class="feature-number">02</span><h3>搜索、筛选与排序</h3><p>按课程、类型与期限找到想看的事。也可以按时间或课程整理，再次打开仍保留你的排序习惯。</p></article>
-        <article class="feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-bell"/></svg><span class="feature-number">03</span><h3>本机提醒与小组件</h3><p>安排新增课业、截止与开考提醒。桌面小组件显示最近保存的本机快照，不必每次打开应用。</p></article>
-        <article class="feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-note"/></svg><span class="feature-number">04</span><h3>每日计划与个人记录</h3><p>安排预计用时，保存清单、备注、资料链接和个人待办。个人完成与学习通提交状态相互独立。</p></article>
-        <article class="feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-chart"/></svg><span class="feature-number">05</span><h3>完成率与本地记录</h3><p>区分已完成、待完成、已逾期与提交未知。回看课程记录、学期快照和已经走过的时间。</p></article>
-        <article class="feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-shield"/></svg><span class="feature-number">06</span><h3>加密备份与恢复</h3><p>主动导出口令保护的本机课业备份，恢复前核对账号归属并补缺。登录凭据与访问签名不随备份导出。</p></article>
-      </div>
-      <div class="feature-grid feature-grid-compact">
-        <article class="feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-calendar"/></svg><span class="feature-number">01</span><h3>课业整理</h3><p>用时间轴整理作业、课程任务与考试，并通过搜索、筛选和排序找到当前要做的事。</p></article>
-        <article class="feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-bell"/></svg><span class="feature-number">02</span><h3>提醒与计划</h3><p>本机提醒、小组件、每日计划与个人记录，帮助安排今天要完成的事情。</p></article>
-        <article class="feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-shield"/></svg><span class="feature-number">03</span><h3>记录与保护</h3><p>查看完成率和本地记录，用加密备份保存个人计划与课业轨迹。</p></article>
+        <ol class="day-timeline">
+          <li class="moment">
+            <time class="moment-time">07:50</time>
+            <div class="moment-card">
+              <h3>打开首页，今天的事排在最上面</h3>
+              <p>作业、课程任务和考试按截止或开考时间混排。今日下节课、三天内的考试、今天要交几份，都放在顶部一眼看完。搜索、期限筛选和排序会记住你的习惯。</p>
+              <ul class="tags" aria-label="涉及类型"><li class="tag tag-homework">作业</li><li class="tag tag-exam">考试</li></ul>
+            </div>
+          </li>
+          <li class="moment">
+            <time class="moment-time">08:00</time>
+            <div class="moment-card">
+              <h3>白天自动帮你看一眼</h3>
+              <p>每天 08:00 到 24:00 之间，默认每 4 小时检查一次新作业，也可以改成每小时或关掉。发现新布置的作业或改了截止时间，就发一条本机通知。</p>
+            </div>
+          </li>
+          <li class="moment">
+            <time class="moment-time">10:00</time>
+            <div class="moment-card">
+              <h3>长沙理工校园服务</h3>
+              <p>绑定长沙理工大学账号后，可以查 16 节周课表、成绩、教务考试、大物实验、校内网课、空教室和宿舍电量。这些记录只存在手机上，不参与云同步。</p>
+              <ul class="tags" aria-label="适用范围"><li class="tag tag-campus">仅长沙理工</li></ul>
+            </div>
+          </li>
+          <li class="moment">
+            <time class="moment-time">14:00</time>
+            <div class="moment-card">
+              <h3>排一张今日计划</h3>
+              <p>给作业安排日期和预计用时，写个人清单、备注和资料链接，也能记下自己的待办和考试。自己勾选的完成和学习通里的提交状态分开记，不会互相覆盖。</p>
+              <ul class="tags" aria-label="涉及类型"><li class="tag tag-todo">待办</li></ul>
+            </div>
+          </li>
+          <li class="moment">
+            <time class="moment-time">18:00</time>
+            <div class="moment-card">
+              <h3>截止前，提醒会先到</h3>
+              <p>截止和开考前 1 天、3 小时、30 分钟提醒，时间可以自己改。桌面小组件跟着浅色或深色主题，显示最近一次同步的课业，不用每次打开应用。</p>
+            </div>
+          </li>
+          <li class="moment">
+            <time class="moment-time">22:30</time>
+            <div class="moment-card">
+              <h3>明早截止的，今晚先说一声</h3>
+              <p>第二天上午截止的作业，前一晚 22:30 会收到预警，留出时间收尾。</p>
+            </div>
+          </li>
+          <li class="moment">
+            <time class="moment-time">23:40</time>
+            <div class="moment-card">
+              <h3>回看今天，存好记录</h3>
+              <p>统计页按学期分开已完成、待完成、已逾期和提交未知。打开待办云同步后，个人待办、置顶顺序、课程设置和完成标记会加密上传，同一学习通账号换手机也能接上；恢复码只保存在你的手机里。</p>
+              <ul class="tags" aria-label="同步方式"><li class="tag tag-sync">端到端加密</li></ul>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <section class="section page-width" id="preview" aria-labelledby="preview-title">
-      <div class="section-topline"><div><p class="eyebrow">INSIDE THE JOURNAL / 03</p><h2 id="preview-title">翻开这本手记。</h2></div><p class="section-aside">暖纸色、无框时间轴，<br>把注意力还给课业本身。</p></div>
+      <div class="section-topline">
+        <h2 id="preview-title">翻开看看</h2>
+        <button class="theme-switch" type="button" data-theme-toggle data-enhanced aria-pressed="false" hidden>
+          <svg class="icon theme-icon-dark" aria-hidden="true"><use href="#icon-moon"/></svg>
+          <svg class="icon theme-icon-light" aria-hidden="true"><use href="#icon-sun"/></svg>
+          <span>深色主题</span>
+        </button>
+      </div>
       <div class="gallery">
-        <div class="screen-tabs" role="tablist" aria-label="选择应用界面预览">
-          <button id="tab-home" role="tab" aria-selected="true" aria-controls="panel-home" tabindex="0"><span>01</span>课业时间轴</button>
-          <button id="tab-statistics" role="tab" aria-selected="false" aria-controls="panel-statistics" tabindex="-1"><span>02</span>完成率统计</button>
-          <button id="tab-profile" role="tab" aria-selected="false" aria-controls="panel-profile" tabindex="-1"><span>03</span>我的手账</button>
+        <div class="screen-tabs" role="tablist" aria-label="选择应用界面">
+          <button id="tab-home" role="tab" aria-selected="true" aria-controls="panel-home" tabindex="0">首页</button>
+          <button id="tab-calendar" role="tab" aria-selected="false" aria-controls="panel-calendar" tabindex="-1">日历</button>
+          <button id="tab-campus" role="tab" aria-selected="false" aria-controls="panel-campus" tabindex="-1">校园服务</button>
+          <button id="tab-sync" role="tab" aria-selected="false" aria-controls="panel-sync" tabindex="-1">云同步</button>
+          <button id="tab-profile" role="tab" aria-selected="false" aria-controls="panel-profile" tabindex="-1">我的</button>
         </div>
         <div class="gallery-content">
           <div class="gallery-display">
-            <div class="gallery-phone" id="panel-home" role="tabpanel" aria-labelledby="tab-home"><div class="screenshot-window"><img src="assets/images/home.png" width="360" height="800" alt="按日期整理课业的首页，合成样例数据" loading="lazy"></div><button class="preview-open" type="button" data-preview="home" data-enhanced hidden><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg>查看完整界面</button><a class="preview-source" href="assets/images/home.png">打开完整界面<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
-            <div class="gallery-phone" id="panel-statistics" role="tabpanel" aria-labelledby="tab-statistics" hidden><div class="screenshot-window"><img src="assets/images/statistics.png" width="393" height="852" alt="课业完成率圆环与各课程待处理数量，合成样例数据" loading="lazy"></div><button class="preview-open" type="button" data-preview="statistics" data-enhanced hidden><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg>查看完整界面</button><a class="preview-source" href="assets/images/statistics.png">打开完整界面<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
-            <div class="gallery-phone" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" hidden><div class="screenshot-window"><img src="assets/images/profile.png" width="360" height="800" alt="课程、提醒、同步、本地记录和帮助入口，合成样例数据" loading="lazy"></div><button class="preview-open" type="button" data-preview="profile" data-enhanced hidden><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg>查看完整界面</button><a class="preview-source" href="assets/images/profile.png">打开完整界面<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
+            <div class="gallery-phone" id="panel-home" role="tabpanel" aria-labelledby="tab-home"><div class="screenshot-window"><img data-screen="home" src="assets/screens/home-light.webp" width="640" height="1388" alt="首页按日期列出待交作业和近期考试，合成样例数据" loading="lazy"></div><button class="preview-open" type="button" data-preview="home" data-enhanced hidden><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg>放大查看</button><a class="preview-source" href="assets/screens/home-light.webp">打开原图</a></div>
+            <div class="gallery-phone" id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden><div class="screenshot-window"><img data-screen="calendar" src="assets/screens/calendar-light.webp" width="640" height="1388" alt="课业日历按月份标出作业、考试和待办，下方是当天议程，合成样例数据" loading="lazy"></div><button class="preview-open" type="button" data-preview="calendar" data-enhanced hidden><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg>放大查看</button><a class="preview-source" href="assets/screens/calendar-light.webp">打开原图</a></div>
+            <div class="gallery-phone" id="panel-campus" role="tabpanel" aria-labelledby="tab-campus" hidden><div class="screenshot-window"><img data-screen="campus" src="assets/screens/campus-light.webp" width="640" height="1388" alt="长沙理工校园服务页，显示宿舍电量和课表、成绩、考试等入口，合成样例数据" loading="lazy"></div><button class="preview-open" type="button" data-preview="campus" data-enhanced hidden><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg>放大查看</button><a class="preview-source" href="assets/screens/campus-light.webp">打开原图</a></div>
+            <div class="gallery-phone" id="panel-sync" role="tabpanel" aria-labelledby="tab-sync" hidden><div class="screenshot-window"><img data-screen="sync" src="assets/screens/sync-light.webp" width="640" height="1388" alt="待办云同步页，显示同步状态、恢复码和同步范围说明，合成样例数据" loading="lazy"></div><button class="preview-open" type="button" data-preview="sync" data-enhanced hidden><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg>放大查看</button><a class="preview-source" href="assets/screens/sync-light.webp">打开原图</a></div>
+            <div class="gallery-phone" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" hidden><div class="screenshot-window"><img data-screen="profile" src="assets/screens/profile-light.webp" width="640" height="1388" alt="我的页面，包含课程、校园服务、主题外观和提示音设置，合成样例数据" loading="lazy"></div><button class="preview-open" type="button" data-preview="profile" data-enhanced hidden><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg>放大查看</button><a class="preview-source" href="assets/screens/profile-light.webp">打开原图</a></div>
           </div>
           <div class="gallery-note">
-            <span class="section-index">PAGES, NOT PROMISES</span>
-            <h3 data-preview-title>课业时间轴，<br>把当前课业放在眼前。</h3>
-            <p data-preview-description>按截止或开考时间整理当前课业；已完成记录留在本地记录。</p>
-            <p class="fine-print">所有预览均使用合成样例数据，不包含真实账号、课程或个人信息。</p>
-            <a class="text-link" href="https://github.com/arrry-07/chaoxing-journal#界面预览">查看截图来源<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <h3 data-preview-title>首页</h3>
+            <p data-preview-description>今日下节课、近期考试和今天要交的数量放在顶部，下面按日期排好每一份待交作业。已完成的会移到本地记录里。</p>
+            <p class="fine-print">截图来自当前版本的界面测试，全部使用合成样例数据，不含真实账号、课程或个人信息。</p>
           </div>
         </div>
       </div>
@@ -172,69 +194,62 @@
     <section class="guide-section" id="guide" aria-labelledby="guide-title">
       <div class="section page-width guide-layout">
         <div class="guide-intro">
-          <p class="eyebrow">A FRESH PAGE / 04</p>
-          <h2 id="guide-title">三步，<br>开始今天的整理。</h2>
-          <p>普通使用不需要 Flutter 或开发环境，也不需要 GitHub 账号。</p>
-          <div class="compatibility"><span>适用于</span><strong>Android 8.0 及以上</strong><span>ARM64 / x86_64</span><span>仅有 32 位 ARM 的设备不适用</span></div>
+          <h2 id="guide-title">三步装好</h2>
+          <p>不需要开发环境，也不需要 GitHub 账号。</p>
+          <p class="compatibility">适用于 Android 8.0 及以上的 ARM64 或 x86_64 设备；只支持 32 位 ARM 的旧手机无法安装。</p>
         </div>
         <ol class="steps">
-          <li><div class="step-heading"><span>STEP 01</span><h3>从 GitHub 下载 APK</h3></div><p>点击本页 Android 下载按钮。安装包直接从应用仓库的 GitHub Release 获取，不经过官网中转。</p><a class="inline-link" data-download href="https://github.com/arrry-07/chaoxing-journal/releases/download/v2.8.0/chaoxing-journal-2.8.0.apk">下载 chaoxing-journal-<span data-release-version>2.8.0</span>.apk<svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></a></li>
-          <li><div class="step-heading"><span>STEP 02</span><h3>打开下载记录，允许安装</h3></div><p>在浏览器下载记录或文件管理器中打开 APK，按系统提示允许当前来源安装。首次使用无需 Flutter、开发环境或 GitHub 账号。</p><a class="inline-link" href="#verification">需要时核对 SHA-256<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></li>
-          <li><div class="step-heading"><span>STEP 03</span><h3>登录、刷新，然后按自己的方式整理</h3></div><p>使用自己的学习通账号登录，点击首页右上角刷新。首次同步会继续确认截止时间；若遇到安全验证，按应用指引完成即可。</p><a class="inline-link" href="https://github.com/arrry-07/chaoxing-journal/blob/main/docs/guides/%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8.md">阅读完整安装与使用指南<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></li>
+          <li><h3>下载安装包</h3><p>点本页的下载按钮。安装包直接来自应用仓库的 GitHub Release，官网不转存。</p><a class="inline-link" data-download href="https://github.com/arrry-07/chaoxing-journal/releases/download/v2.8.0/chaoxing-journal-2.8.0.apk"><span>下载 chaoxing-journal-<span data-release-version>2.8.0</span>.apk</span><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></a></li>
+          <li><h3>允许安装</h3><p>在浏览器下载记录或文件管理器里打开 APK，按系统提示允许这个来源安装。</p><a class="inline-link" href="#verification">需要时核对 SHA-256</a></li>
+          <li><h3>登录并刷新</h3><p>用自己的学习通账号登录，点首页右上角的刷新。遇到安全验证时，按应用里的提示完成即可。</p><a class="inline-link" href="https://github.com/arrry-07/chaoxing-journal/blob/main/docs/guides/%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8.md">完整安装与使用指南</a></li>
         </ol>
       </div>
       <div class="page-width download-wrap">
         <div class="download-panel">
-          <div class="download-copy"><span class="eyebrow">YOUR NEXT PAGE STARTS HERE</span><h2>今天，先让课业清楚一点。</h2><p>Android 专属 · 开源项目 · 直接下载原始 APK</p></div>
-          <div class="download-action"><a class="button button-light" data-download href="https://github.com/arrry-07/chaoxing-journal/releases/download/v2.8.0/chaoxing-journal-2.8.0.apk"><svg class="icon" aria-hidden="true"><use href="#icon-android"/></svg>下载 Android 版<svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></a><a class="release-link" data-release-url href="https://github.com/arrry-07/chaoxing-journal/releases/tag/v2.8.0"><span data-release-version>2.8.0</span> 发布说明<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
-          <div class="download-meta"><span><strong data-release-version>2.8.0</strong><br>当前版本</span><span><strong data-release-size>69.6 MB</strong><br>APK 大小</span><span><strong>8.0+</strong><br>Android</span><span><strong>MIT</strong><br>开源许可</span></div>
+          <div class="download-copy"><h2>今天，先让课业清楚一点。</h2><p>已经装过的话，在「我的 → 检查更新」里就能直接升级。</p></div>
+          <div class="download-action"><a class="button button-light" data-download href="https://github.com/arrry-07/chaoxing-journal/releases/download/v2.8.0/chaoxing-journal-2.8.0.apk"><svg class="icon" aria-hidden="true"><use href="#icon-android"/></svg>下载 Android 版</a><a class="release-link" data-release-url href="https://github.com/arrry-07/chaoxing-journal/releases/tag/v2.8.0"><span>查看 <span data-release-version>2.8.0</span> 更新内容</span></a></div>
+          <dl class="download-meta"><div><dt>版本</dt><dd data-release-version>2.8.0</dd></div><div><dt>大小</dt><dd data-release-size>69.6 MB</dd></div><div><dt>系统</dt><dd>Android 8.0+</dd></div><div><dt>许可</dt><dd>MIT 开源</dd></div></dl>
         </div>
-        <p class="upgrade-note upgrade-note-visible"><strong>已安装用户直接覆盖安装，勿先卸载。</strong>包名或签名冲突时先核对来源，不要卸载旧版。</p>
-        <details class="checksum" id="verification"><summary>高级核对：SHA-256 校验文件</summary><div class="checksum-body"><p data-checksum-caption>以下 SHA-256 对应 2.8.0 安装包，由同一 GitHub Release 提供。</p><div class="checksum-tools"><code data-checksum-value>4d9954a10b8fdf7c0e02e0408e83e1d6da45474953e3b73c22dad4a166c3d45e</code><button type="button" class="button button-outline copy-checksum" data-copy-checksum><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>复制 SHA-256</button></div><p class="copy-status" data-copy-status role="status"></p><p>Android 可使用支持 SHA-256 的可信文件管理器查看 APK 校验值；若手机没有此功能，请在电脑上核对。校验值不一致时重新下载，不要安装。</p><details class="verification-commands"><summary>查看电脑校验命令</summary><p>Windows PowerShell：</p><code>Get-FileHash -Algorithm SHA256 -LiteralPath .\<span data-apk-name>chaoxing-journal-2.8.0.apk</span></code><p>Linux：<code>sha256sum -c SHA256SUMS.txt</code><br>macOS：<code>shasum -a 256 -c SHA256SUMS.txt</code></p></details><a class="inline-link" data-checksum-url href="https://github.com/arrry-07/chaoxing-journal/releases/download/v2.8.0/SHA256SUMS.txt">下载同版本 SHA256SUMS.txt<svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></a></div></details>
+        <p class="upgrade-note"><strong>已安装用户直接覆盖安装，勿先卸载。</strong>卸载会清掉手机上的记录；如果提示签名冲突，先核对安装包来源。</p>
+        <details class="checksum" id="verification"><summary>高级核对：SHA-256 校验</summary><div class="checksum-body"><p data-checksum-caption>以下 SHA-256 对应 2.8.0 安装包，由同一 GitHub Release 提供。</p><div class="checksum-tools"><code data-checksum-value>4d9954a10b8fdf7c0e02e0408e83e1d6da45474953e3b73c22dad4a166c3d45e</code><button type="button" class="button button-outline copy-checksum" data-copy-checksum><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>复制 SHA-256</button></div><p class="copy-status" data-copy-status role="status"></p><p>可以用支持 SHA-256 的文件管理器查看 APK 校验值；手机上不方便的话，在电脑上核对。校验值不一致时请重新下载，不要安装。</p><details class="verification-commands"><summary>电脑校验命令</summary><p>Windows PowerShell：</p><code>Get-FileHash -Algorithm SHA256 -LiteralPath .\<span data-apk-name>chaoxing-journal-2.8.0.apk</span></code><p>Linux：<code>sha256sum -c SHA256SUMS.txt</code><br>macOS：<code>shasum -a 256 -c SHA256SUMS.txt</code></p></details><a class="inline-link" data-checksum-url href="https://github.com/arrry-07/chaoxing-journal/releases/download/v2.8.0/SHA256SUMS.txt">下载同版本 SHA256SUMS.txt<svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></a></div></details>
         <p class="download-feedback" data-download-feedback role="status"></p>
       </div>
     </section>
 
     <section class="section page-width notes-layout" id="notes" aria-labelledby="notes-title">
-      <div class="section-heading"><p class="eyebrow">BEFORE YOU BEGIN / 05</p><h2 id="notes-title">好用，也应该<br>把边界说清楚。</h2><a class="text-link" href="https://github.com/arrry-07/chaoxing-journal/blob/main/docs/guides/%E9%9A%90%E7%A7%81%E4%B8%8E%E5%AE%89%E5%85%A8.md">查看隐私与安全说明<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
+      <div class="notes-heading"><h2 id="notes-title">用之前，说清楚几件事</h2><a class="text-link" href="https://github.com/arrry-07/chaoxing-journal/blob/main/docs/guides/%E9%9A%90%E7%A7%81%E4%B8%8E%E5%AE%89%E5%85%A8.md">完整隐私与安全说明</a></div>
       <div class="notes-content">
-        <article class="plain-note"><span>01</span><div><h3>独立维护的第三方工具</h3><p>课业手记与学习通官方没有隶属关系。应用用于整理与提醒，作业作答和提交仍需在学习通完成。</p></div></article>
-        <article class="plain-note"><span>02</span><div><h3>登录不经过项目维护者中转</h3><p>登录和同步直接连接学习通，账号凭据保存在本机安全存储中，课业记录保存在本机偏好文件。官方网站不收集你的学习通账号与课业数据。</p></div></article>
-        <article class="plain-note"><span>03</span><div><h3>记录仍需核对，提醒不是必达承诺</h3><p>读取失败不代表没有作业，提交未知也不等于未交。重要截止和提交结果请核对学习通原页面；后台提醒可能受网络、系统省电与厂商后台限制影响。</p></div></article>
-        <div class="faq">
-          <h3>几件可能想问的事</h3>
-          <details><summary>下载按钮会下载到哪里？</summary><p>直接前往课业手记应用仓库的 GitHub Release 下载 APK。网页不重新托管安装包，也不需要登录 GitHub。GitHub 连接不稳定时可稍后重试或打开发布页核对。</p></details>
-          <details><summary>覆盖升级会清空原来的记录吗？</summary><p>请不要先卸载，使用同包名、同签名的正式包直接覆盖安装。卸载或清除应用数据可能导致本机记录丢失；操作前可在“我的 → 加密备份与恢复”主动导出备份。</p></details>
-          <details><summary>为什么首页找不到已经完成的作业？</summary><p>当前首页只展示未完成课业。已提交作业、已结束考试和历史课堂练习可在“我的 → 学习记录 → 本地记录”和统计页查看。隐藏作业只改变本机显示，不会替你提交。</p></details>
-          <details><summary>发现问题，在哪里反馈？</summary><p>可通过 <a href="https://github.com/arrry-07/chaoxing-journal/issues/new/choose">GitHub Issues</a> 提交应用版本、Android 版本和复现步骤。请移除手机号、账号密码、Cookie、班级标识和截图中的个人信息。</p></details>
+        <div class="plain-notes">
+          <article class="plain-note"><h3>独立维护的第三方工具</h3><p>课业手记与学习通官方没有隶属关系。它只负责整理和提醒，作答与提交仍要在学习通完成。</p></article>
+          <article class="plain-note"><h3>你的账号不经过我们</h3><p>登录和刷新直接连接学习通，账号凭据存在手机的安全存储里。待办云同步要你自己打开，服务器只保存加密后的内容；学习通密码、Cookie 和校园记录都不会上传。</p></article>
+          <article class="plain-note"><h3>记录要核对，提醒不是保证</h3><p>读取失败不代表没有作业，提交未知也不等于没交。后台检查和提醒可能被系统省电、厂商后台限制或网络推迟。</p></article>
         </div>
-      </div>
-    </section>
-
-    <section class="open-source-section page-width" aria-labelledby="open-source-title">
-      <div class="open-source-card">
-        <svg class="open-source-icon brand-icon" aria-hidden="true"><use href="#icon-github"/></svg>
-        <div><p class="eyebrow">SMALL TOOL, OPEN PAGES</p><h2 id="open-source-title">这也是一本可以共同修改的手记。</h2><p>源码、发布说明和更新记录都在 GitHub。欢迎阅读，也欢迎把实际问题与建议写进 Issues。</p></div>
-        <div class="open-source-actions"><a class="button button-outline" href="https://github.com/arrry-07/chaoxing-journal">访问应用仓库<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a><a class="text-link" href="https://github.com/arrry-07/chaoxing-journal/releases">全部版本与更新记录<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
+        <div class="faq">
+          <h3>常见问题</h3>
+          <details><summary>不是长沙理工的学生能用吗？</summary><p>可以。学习通的作业、考试、提醒、计划和云同步对所有学校都能用，只有「校园服务」需要长沙理工大学账号。</p></details>
+          <details><summary>升级会清空原来的记录吗？</summary><p>不会，前提是直接覆盖安装，不要先卸载。卸载或清除应用数据会删除手机上的记录；操作前可以在「我的 → 加密备份与恢复」导出一份备份。</p></details>
+          <details><summary>换手机后，待办还能接上吗？</summary><p>打开待办云同步并保存好恢复码，在新手机上登录同一个学习通账号、输入恢复码即可。恢复码丢了，云端的加密内容就无法解开。</p></details>
+          <details><summary>为什么首页找不到已经完成的作业？</summary><p>首页只放还没完成的事。已提交的作业、已结束的考试可以在统计页和本地记录里找到。隐藏作业只影响本机显示，不会替你提交。</p></details>
+          <details><summary>发现问题，在哪里反馈？</summary><p>可以在应用里「我的」页直接提交反馈，也可以到 <a href="https://github.com/arrry-07/chaoxing-journal/issues/new/choose">GitHub Issues</a> 写下应用版本、手机型号和复现步骤。请先去掉手机号、密码、Cookie 和截图里的个人信息。</p></details>
+        </div>
       </div>
     </section>
   </main>
 
   <dialog class="screenshot-dialog" id="screenshot-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
-    <div class="dialog-header"><p class="eyebrow">FULL PAGE / SYNTHETIC DATA</p><button class="dialog-close" type="button" aria-label="关闭完整界面"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></div>
-    <h2 id="dialog-title">课业时间轴</h2><p id="dialog-description">按截止或开考时间整理当前课业。</p>
-    <img class="dialog-screenshot" src="assets/images/home.png" width="360" height="800" alt="完整课业时间轴界面，合成样例数据">
-    <p class="fine-print">界面使用合成样例数据，不包含真实账号信息。</p>
+    <div class="dialog-header"><h2 id="dialog-title">首页</h2><button class="dialog-close" type="button" aria-label="关闭大图"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></div>
+    <p id="dialog-description">按日期列出待交作业和近期考试。</p>
+    <img class="dialog-screenshot" src="assets/screens/home-light.webp" width="640" height="1388" alt="首页完整界面，合成样例数据">
   </dialog>
 
   <footer class="site-footer">
     <div class="page-width footer-grid">
-      <div class="footer-brand"><a class="brand" href="#top"><img src="assets/images/cat-app-icon.webp" alt="" width="48" height="48" loading="lazy"><span class="brand-copy"><strong>课业手记</strong><span>把今天，整理清楚。</span></span></a><p>一款手账风格的学习通课业管理 Android 应用。<br>社区维护，与学习通官方没有隶属关系。</p></div>
-      <div class="footer-links"><h2>开始</h2><a data-download href="https://github.com/arrry-07/chaoxing-journal/releases/download/v2.8.0/chaoxing-journal-2.8.0.apk">Android 下载</a><a href="#guide">安装指南</a><a data-release-url href="https://github.com/arrry-07/chaoxing-journal/releases/tag/v2.8.0">最新发布说明</a></div>
-      <div class="footer-links"><h2>开源</h2><a href="https://github.com/arrry-07/chaoxing-journal"><svg class="icon brand-icon" aria-hidden="true"><use href="#icon-github"/></svg>应用仓库</a><a href="https://github.com/arrry-07/chaoxing-journal/issues/new/choose">问题反馈</a><a href="https://github.com/arrry-07/chaoxing-journal-site">官网源码</a></div>
+      <div class="footer-brand"><a class="brand" href="#top"><img src="assets/images/cat-app-icon.webp" alt="" width="48" height="48" loading="lazy"><span class="brand-copy"><strong>课业手记</strong><span>把今天，整理清楚。</span></span></a><p>手账风格的学习通课业整理 Android 应用，开源并由社区维护，与学习通官方没有隶属关系。</p></div>
+      <div class="footer-links"><h2>下载</h2><a data-download href="https://github.com/arrry-07/chaoxing-journal/releases/download/v2.8.0/chaoxing-journal-2.8.0.apk">Android 安装包</a><a href="#guide">安装指南</a><a data-release-url href="https://github.com/arrry-07/chaoxing-journal/releases/tag/v2.8.0">本版更新内容</a></div>
+      <div class="footer-links"><h2>开源</h2><a href="https://github.com/arrry-07/chaoxing-journal"><svg class="icon brand-icon" aria-hidden="true"><use href="#icon-github"/></svg>应用仓库</a><a href="https://github.com/arrry-07/chaoxing-journal/releases">全部版本</a><a href="https://github.com/arrry-07/chaoxing-journal/issues/new/choose">问题反馈</a><a href="https://github.com/arrry-07/chaoxing-journal-site">官网源码</a></div>
       <div class="footer-links"><h2>说明</h2><a href="https://github.com/arrry-07/chaoxing-journal/blob/main/docs/guides/%E9%9A%90%E7%A7%81%E4%B8%8E%E5%AE%89%E5%85%A8.md">隐私与安全</a><a href="https://github.com/arrry-07/chaoxing-journal/blob/main/LICENSE">MIT 许可</a><a href="https://github.com/arrry-07/chaoxing-journal/blob/main/docs/guides/%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8.md">使用边界</a></div>
     </div>
-    <div class="page-width footer-bottom"><span>© 2026 Campus Journal contributors</span><span>Made for the days that matter.</span></div>
+    <div class="page-width footer-bottom"><span>© 2026 课业手记贡献者</span></div>
   </footer>
 </body>
 </html>

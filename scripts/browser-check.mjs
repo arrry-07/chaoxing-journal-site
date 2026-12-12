@@ -91,7 +91,7 @@ try {
   pass('desktop live release, heading, fonts and images');
   await capture(page, 'desktop-final.png');
 
-  await page.locator('#tab-statistics').focus();
+  await page.locator('#tab-sync').focus();
   await page.keyboard.press('ArrowRight');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'tab-profile');
   assert.equal(await page.locator('#panel-profile').isVisible(), true);
@@ -103,17 +103,29 @@ try {
   await page.locator('#panel-profile').scrollIntoViewIfNeeded();
   await page.locator('#panel-profile img').evaluate((image) => image.decode());
   await assertUncropped(page, '#panel-profile img');
-  assert.match(await page.locator('[data-preview-title]').textContent(), /我的手账/);
+  assert.match(await page.locator('[data-preview-title]').textContent(), /我的/);
   await page.screenshot({ path: resolve(artifactDir, 'preview-profile.png') });
   await page.keyboard.press('Home');
   await page.locator('#panel-home').scrollIntoViewIfNeeded();
   await page.locator('#panel-home img').evaluate((image) => image.decode());
-  await page.locator('#tab-statistics').click();
-  await page.locator('#panel-statistics img').evaluate((image) => image.decode());
-  await assertUncropped(page, '#panel-statistics img');
-  assert.match(await page.locator('[data-preview-description]').textContent(), /提交未知/);
+  await page.locator('#tab-campus').click();
+  await page.locator('#panel-campus img').evaluate((image) => image.decode());
+  await assertUncropped(page, '#panel-campus img');
+  assert.match(await page.locator('[data-preview-description]').textContent(), /长沙理工/);
+  await page.locator('[data-theme-toggle]').click();
+  assert.equal(await page.locator('[data-theme-toggle]').getAttribute('aria-pressed'), 'true');
+  assert.match(await page.locator('#panel-campus img').getAttribute('src'), /campus-dark\.webp$/);
+  await page.locator('#panel-campus img').evaluate((image) => image.decode());
+  await page.locator('[data-theme-toggle]').click();
+  await page.locator('#tab-campus').focus();
+  assert.match(await page.locator('#panel-home img').getAttribute('src'), /home-light\.webp$/);
   await page.keyboard.press('Home');
-  assert.match(await page.locator('[data-preview-title]').textContent(), /课业时间轴/);
+  assert.match(await page.locator('[data-preview-title]').textContent(), /首页/);
+  for (const id of ['calendar', 'sync', 'home']) {
+    await page.locator(`#tab-${id}`).click();
+    await page.locator(`#panel-${id} img`).evaluate((image) => image.decode());
+    await assertUncropped(page, `#panel-${id} img`);
+  }
   await page.locator('footer').evaluate((element) => element.scrollIntoView({ block: 'end' }));
   await page.locator('footer img').evaluate((image) => image.decode());
   assert.equal(await page.locator('img').evaluateAll((images) => images.every((image) => image.complete && image.naturalWidth > 0)), true);
@@ -224,8 +236,6 @@ try {
       pass('mobile menu opens, closes with Escape and restores focus');
       await responsivePage.locator('#guide').scrollIntoViewIfNeeded();
       await responsivePage.screenshot({ path: resolve(artifactDir, 'mobile-guide.png') });
-      assert.equal(await responsivePage.locator('.feature-grid-compact').isVisible(), true);
-      assert.equal(await responsivePage.locator('.feature-grid:not(.feature-grid-compact)').isVisible(), false);
       const controls = await responsivePage.locator('a, button, summary').evaluateAll((elements) => elements.filter((element) => element.getBoundingClientRect().width > 0).map((element) => ({ name: element.getAttribute('aria-label') || element.textContent.trim().replace(/\s+/g, ' '), height: element.getBoundingClientRect().height, width: element.getBoundingClientRect().width })));
       assert.equal(controls.filter((control) => control.height < 44 || control.width < 44).length, 0, JSON.stringify(controls.filter((control) => control.height < 44 || control.width < 44)));
       await responsivePage.locator('#panel-home [data-preview]').click();
@@ -233,7 +243,7 @@ try {
       await responsivePage.screenshot({ path: resolve(artifactDir, 'dialog-mobile.png') });
       await responsivePage.keyboard.press('Escape');
       await responsivePage.locator('.main-nav a[href="#preview"]').evaluate((link) => link.click());
-      pass('mobile compact content, touch targets and screenshot dialog');
+      pass('mobile touch targets and screenshot dialog');
     }
     await responsiveContext.close();
   }
@@ -314,10 +324,9 @@ try {
   assert.equal(await noScriptPage.locator('[data-release-status]').textContent(), `已核验下载版本 · ${FALLBACK_RELEASE.version}`);
   assert.equal(await noScriptPage.locator('#panel-home').isVisible(), true);
   assert.equal(await noScriptPage.locator('[data-checksum-value]').textContent(), FALLBACK_RELEASE.checksum);
-  assert.equal(await noScriptPage.locator('#panel-statistics').isVisible(), true);
-  assert.equal(await noScriptPage.locator('#panel-statistics .preview-source').isVisible(), true);
+  assert.equal(await noScriptPage.locator('#panel-campus').isVisible(), true);
+  assert.equal(await noScriptPage.locator('#panel-campus .preview-source').isVisible(), true);
   assert.equal(await noScriptPage.locator('#panel-home [data-preview]').isVisible(), false);
-  assert.equal(await noScriptPage.locator('.feature-grid-compact').isVisible(), false);
   await assertUncropped(noScriptPage, '.hero-screenshot');
   pass('disabled JavaScript still has real download, image and checksum');
   await noScriptContext.close();
