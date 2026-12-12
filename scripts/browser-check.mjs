@@ -121,7 +121,7 @@ try {
   assert.match(await page.locator('#panel-home img').getAttribute('src'), /home-light\.webp$/);
   await page.keyboard.press('Home');
   assert.match(await page.locator('[data-preview-title]').textContent(), /首页/);
-  for (const id of ['calendar', 'sync', 'home']) {
+  for (const id of ['calendar', 'stats', 'sync', 'home']) {
     await page.locator(`#tab-${id}`).click();
     await page.locator(`#panel-${id} img`).evaluate((image) => image.decode());
     await assertUncropped(page, `#panel-${id} img`);
