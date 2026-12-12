@@ -8,7 +8,7 @@ import { FALLBACK_RELEASE, formatBytes, parseGitHubRelease } from './release-sto
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const html = await readFile(resolve(root, 'index.html'), 'utf8');
 const css = await readFile(resolve(root, 'assets/site.css'), 'utf8');
-const files = ['index.html', '404.html', 'assets/site.css', 'scripts/site.js', 'scripts/release-store.js', 'release.json', 'assets/font/LXGWWenKaiScreen.woff2', 'assets/font/OFL-WenKai.txt', 'assets/images/home.png', 'assets/images/statistics.png', 'assets/images/profile.png', 'assets/images/cat-app-icon.webp', 'assets/images/app-launcher.png', '.nojekyll', '.github/workflows/pages.yml'];
+const files = ['index.html', '404.html', 'assets/site.css', 'scripts/site.js', 'scripts/release-store.js', 'release.json', 'assets/font/LXGWWenKaiScreen.woff2', 'assets/font/OFL-WenKai.txt', 'assets/screens/home-light.webp', 'assets/screens/home-dark.webp', 'assets/screens/calendar-light.webp', 'assets/screens/calendar-dark.webp', 'assets/screens/campus-light.webp', 'assets/screens/campus-dark.webp', 'assets/screens/sync-light.webp', 'assets/screens/sync-dark.webp', 'assets/screens/profile-light.webp', 'assets/screens/profile-dark.webp', 'assets/images/cat-app-icon.webp', 'assets/images/app-launcher.png', '.nojekyll', '.github/workflows/pages.yml'];
 files.forEach((file) => assert.ok(existsSync(resolve(root, file)), `Missing deployable file: ${file}`));
 const siteManifest = JSON.parse(await readFile(resolve(root, 'release.json'), 'utf8'));
 assert.deepEqual(siteManifest, FALLBACK_RELEASE, 'release.json must match FALLBACK_RELEASE');
@@ -52,7 +52,7 @@ assert.deepEqual(textOfElements('data-release-status'), [`已核验下载版本 
 const htmlWithoutInlineSvg = html.replace(/<svg\b[\s\S]*?<\/svg>/gi, '');
 const versionTokens = [...new Set([...htmlWithoutInlineSvg.matchAll(/\d+\.\d+\.\d+/g)].map((match) => match[0]))];
 assert.deepEqual(versionTokens, [FALLBACK_RELEASE.version], 'Every version mentioned in the page must be the validated fallback');
-assert.equal((html.match(/role="tab"/g) ?? []).length, 3);
+assert.equal((html.match(/role="tab"/g) ?? []).length, 5);
 assert.ok(html.includes('aria-controls="main-nav"'));
 assert.ok(html.includes('href="#main"'));
 assert.ok(html.includes('aria-hidden="true"'));
@@ -70,7 +70,8 @@ assert.ok(html.includes('data-copy-checksum'));
 assert.ok(html.includes('data-download-feedback'));
 assert.ok(html.includes('assets/noscript.css'));
 assert.ok(css.includes('body.has-dialog'));
-assert.ok(css.includes('--soft-ink: #626d5e'));
+assert.ok(css.includes('--soft-ink: #6e685f'));
+assert.ok(html.includes('data-theme-toggle'), 'The gallery must offer the dark theme screenshots.');
 for (const tab of [...html.matchAll(/<button[^>]+role="tab"[^>]+>/g)].map((match) => match[0])) {
   const panelId = /aria-controls="([^"]+)"/.exec(tab)?.[1];
   assert.ok(ids.includes(panelId), `Tab target must exist: ${panelId}`);

@@ -39,7 +39,10 @@ if ('IntersectionObserver' in window) {
   const syncActiveSection = () => {
     const current = [...visibleSections]
       .sort((first, second) => Math.abs(first.getBoundingClientRect().top - 100) - Math.abs(second.getBoundingClientRect().top - 100))[0];
-    if (current) markSection(current.id);
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const lastSection = trackedSections[trackedSections.length - 1];
+    if (atBottom && lastSection && visibleSections.has(lastSection)) markSection(lastSection.id);
+    else if (current) markSection(current.id);
     else if (window.scrollY < 250) markSection('');
   };
   const observer = new IntersectionObserver((entries) => {
@@ -57,30 +60,33 @@ navigationLinks.forEach((link) => link.addEventListener('click', () => markSecti
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 const previewContent = {
   home: {
-    title: '课业时间轴，把当前课业放在眼前。',
-    dialogTitle: '课业时间轴',
-    description: '按截止或开考时间整理当前课业；已完成记录留在本地记录。',
-    src: 'assets/images/home.png',
-    width: 360,
-    alt: '完整课业时间轴界面，合成样例数据',
+    title: '首页',
+    description: '今日下节课、近期考试和今天要交的数量放在顶部，下面按日期排好每一份待交作业。已完成的会移到本地记录里。',
+    alt: '首页完整界面，合成样例数据',
   },
-  statistics: {
-    title: '完成率统计，看清课业进度。',
-    dialogTitle: '完成率统计',
-    description: '区分已完成、待完成、已逾期与提交未知；重要结果仍以学习通为准。',
-    src: 'assets/images/statistics.png',
-    width: 393,
-    alt: '完整课业统计界面，合成样例数据',
+  calendar: {
+    title: '日历',
+    description: '月历上用颜色区分作业、考试和待办，点一天就能看到当天议程，也可以直接记一条新的待办。',
+    alt: '课业日历完整界面，合成样例数据',
+  },
+  campus: {
+    title: '长沙理工校园服务',
+    description: '课表、成绩、考试、大物实验、校内网课、空教室和宿舍电量集中在一页。仅长沙理工大学账号可用，记录只存在手机上。',
+    alt: '长沙理工校园服务完整界面，合成样例数据',
+  },
+  sync: {
+    title: '待办云同步',
+    description: '个人待办、置顶顺序、课程设置和完成标记端到端加密后同步。恢复码只保存在手机上，换手机时凭它接上。',
+    alt: '待办云同步完整界面，合成样例数据',
   },
   profile: {
-    title: '我的手账，管理自己的记录。',
-    dialogTitle: '我的手账',
-    description: '管理课程、提醒、同步和本地记录，并使用加密备份与恢复。',
-    src: 'assets/images/profile.png',
-    width: 360,
-    alt: '完整我的手账界面，合成样例数据',
+    title: '我的',
+    description: '管理关注的课程、校园服务、主题外观、提示音、提醒、备份和检查更新。',
+    alt: '我的页面完整界面，合成样例数据',
   },
 };
+let screenTheme = 'light';
+const screenSource = (id) => `assets/screens/${id}-${screenTheme}.webp`;
 const previewTitle = document.querySelector('[data-preview-title]');
 const previewDescription = document.querySelector('[data-preview-description]');
 
@@ -114,6 +120,19 @@ tabs.forEach((tab, index) => {
   });
 });
 
+const themeToggle = document.querySelector('[data-theme-toggle]');
+const gallery = document.querySelector('.gallery');
+themeToggle?.addEventListener('click', () => {
+  screenTheme = screenTheme === 'light' ? 'dark' : 'light';
+  const dark = screenTheme === 'dark';
+  themeToggle.setAttribute('aria-pressed', String(dark));
+  gallery?.classList.toggle('is-dark', dark);
+  document.querySelectorAll('[data-screen]').forEach((image) => {
+    image.src = screenSource(image.dataset.screen);
+    image.closest('.gallery-phone')?.querySelector('.preview-source')?.setAttribute('href', image.src);
+  });
+});
+
 document.querySelectorAll('[data-enhanced]').forEach((element) => { element.hidden = false; });
 const screenshotDialog = document.getElementById('screenshot-dialog');
 const dialogTitle = document.getElementById('dialog-title');
@@ -126,10 +145,9 @@ function openPreview(id, trigger) {
   const content = previewContent[id];
   if (!content || !screenshotDialog) return;
   previewTrigger = trigger;
-  dialogTitle.textContent = content.dialogTitle;
+  dialogTitle.textContent = content.title;
   dialogDescription.textContent = content.description;
-  dialogImage.src = content.src;
-  dialogImage.width = content.width;
+  dialogImage.src = screenSource(id);
   dialogImage.alt = content.alt;
   pageContent.forEach((element) => { element.inert = true; });
   document.body.classList.add('has-dialog');
