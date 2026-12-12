@@ -8,7 +8,7 @@ import { FALLBACK_RELEASE, formatBytes, parseGitHubRelease } from './release-sto
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const html = await readFile(resolve(root, 'index.html'), 'utf8');
 const css = await readFile(resolve(root, 'assets/site.css'), 'utf8');
-const files = ['index.html', '404.html', 'assets/site.css', 'scripts/site.js', 'scripts/release-store.js', 'release.json', 'assets/font/LXGWWenKaiScreen.woff2', 'assets/font/OFL-WenKai.txt', 'assets/screens/home-light.webp', 'assets/screens/home-dark.webp', 'assets/screens/calendar-light.webp', 'assets/screens/calendar-dark.webp', 'assets/screens/campus-light.webp', 'assets/screens/campus-dark.webp', 'assets/screens/sync-light.webp', 'assets/screens/sync-dark.webp', 'assets/screens/profile-light.webp', 'assets/screens/profile-dark.webp', 'assets/images/cat-app-icon.webp', 'assets/images/app-launcher.png', '.nojekyll', '.github/workflows/pages.yml'];
+const files = ['index.html', '404.html', 'assets/site.css', 'scripts/site.js', 'scripts/release-store.js', 'release.json', 'assets/font/LXGWWenKaiScreen.woff2', 'assets/font/OFL-WenKai.txt', 'assets/screens/home-light.webp', 'assets/screens/stats-light.webp', 'assets/screens/stats-dark.webp', 'assets/screens/home-dark.webp', 'assets/screens/calendar-light.webp', 'assets/screens/calendar-dark.webp', 'assets/screens/campus-light.webp', 'assets/screens/campus-dark.webp', 'assets/screens/sync-light.webp', 'assets/screens/sync-dark.webp', 'assets/screens/profile-light.webp', 'assets/screens/profile-dark.webp', 'assets/images/cat-app-icon.webp', 'assets/images/app-launcher.png', '.nojekyll', '.github/workflows/pages.yml'];
 files.forEach((file) => assert.ok(existsSync(resolve(root, file)), `Missing deployable file: ${file}`));
 const siteManifest = JSON.parse(await readFile(resolve(root, 'release.json'), 'utf8'));
 assert.deepEqual(siteManifest, FALLBACK_RELEASE, 'release.json must match FALLBACK_RELEASE');
@@ -52,7 +52,7 @@ assert.deepEqual(textOfElements('data-release-status'), [`已核验下载版本 
 const htmlWithoutInlineSvg = html.replace(/<svg\b[\s\S]*?<\/svg>/gi, '');
 const versionTokens = [...new Set([...htmlWithoutInlineSvg.matchAll(/\d+\.\d+\.\d+/g)].map((match) => match[0]))];
 assert.deepEqual(versionTokens, [FALLBACK_RELEASE.version], 'Every version mentioned in the page must be the validated fallback');
-assert.equal((html.match(/role="tab"/g) ?? []).length, 5);
+assert.equal((html.match(/role="tab"/g) ?? []).length, 6);
 assert.ok(html.includes('aria-controls="main-nav"'));
 assert.ok(html.includes('href="#main"'));
 assert.ok(html.includes('aria-hidden="true"'));
